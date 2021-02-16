@@ -4,20 +4,20 @@ The structure of the cruiser project is as follows:
   - cysec_platform/cysec_bridge
   - cysec-flatifier
   - lib-framework
-  - lib-backup
-  - lib-*
+  - coach-backup
+  - coach-*
 
-The cysec_cruiser pom is the top-level project file. It defines the modules (maven) and the required submodules (git repository) to build the project. All lib-modules require the lib-framework module and the cysec-flatifier as a dependency. Those are defined in the <dependencyManagement> tag of the cysec_cruiser pom to enable a more fine-grained configuration of the dependencies. However, some dependencies like junit/javax.xml/mockito which are used for testing are defined in <dependencies> to propagate down.
+The cysec_cruiser pom is the top-level project file. It defines the modules (maven) and the required submodules (git repository) to build the project. All lib-modules require the lib-framework module and the CySeC-flatifier as a dependency. Those are defined in the <dependencyManagement> tag of the cysec_cruiser pom to enable a more fine-grained configuration of the dependencies. However, some dependencies like junit/javax.xml/mockito, which are used for testing, are defined in <dependencies> to propagate down.
 
-A coach module follows the common maven structure with one exception: the flatify directory. This folder contains the coach xml and all files which are referenced as attachments, including the JAR file of the library.
+A coach module follows the common maven structure with one exception: the flatify directory. This folder contains the coach XML and all files which are referenced as attachments, including the JAR file of the library.
 
 ![image](uploads/00dd52cd58d96e9b95011ebd0ccec4e9/image.png)
 
-the final coach file will be placed inside the target folder (unless default is deviated in the coach pom.xml).
+The final coach file will be placed inside the target folder (unless the default deviates in the coach pom.xml).
 
 
 # Building a coach
-The maven goal package compiles the code, runs tests and zips the resources content into JAR file with the classes. The resulting jar file is placed into the flatify directory.
+The maven goal package compiles the code, runs tests, and zips the content of the resource into the JAR file with the classes. The resulting jar file is placed into the flatify directory.
 
 ## assembly
 
@@ -50,7 +50,7 @@ The maven goal package compiles the code, runs tests and zips the resources cont
 
 ## flatify
 
-After the packaging the goal install runs the flatifying tool which writes the base64 encoded attachments into the xml. The resulting xml file is available from the target foldet.
+After the packaging, the goal install runs the flatifying tool, which writes the base64 encoded attachments into the XML. The resulting XML file is available from the target folder.
 
 ```
 
@@ -80,7 +80,7 @@ After the packaging the goal install runs the flatifying tool which writes the b
 
 ```
 
-Note that the ${project.artifactId} variable needs to match with the coach ID otherwise the platform won't be able to find the files. 
+Note that the ${project.artifactId} variable needs to match with the coach ID; otherwise, the platform won't be able to find the files. 
 
 ```
 // from the coach xml
@@ -93,7 +93,7 @@ Note that the ${project.artifactId} variable needs to match with the coach ID ot
     <version>1.0</version>
 ```
 
-Also the FQDN of the library class must match with the id from the xml:
+Also, the FQDN of the library class must match with the id from the XML:
 
 ```
 // from the FirstLibrary.java
@@ -108,9 +108,9 @@ Attention: A common pitfall during development is to forget to build the lib-fra
 ## Coach Platform
 
 The created coach can be added to the platform manually or with [CI](#ci).
-If you want to add the coach manually, then you have to upload the former created xml file to the machine of the platform and follow the instruction described [here](https://gitlab.fhnw.ch/SMESEC/questionnaire-platform/-/wikis/framework/cache#add-a-coach).
+If you want to add the coach manually, then you have to upload the formerly created XML file to the machine of the platform and follow the instruction described [here](https://gitlab.fhnw.ch/SMESEC/questionnaire-platform/-/wikis/framework/cache#add-a-coach).
 
 ## CI
-You can find the jenkins job for cysec cruiser here: https://wwwtest.smesec.eu/jenkins/job/coach_cruiser/
+You can find the Jenkins job for CySeC cruiser here: https://wwwtest.smesec.eu/jenkins/job/coach_cruiser/.
 
-A push event to the dev branch of cysec_cruiser triggers a build on jenkins. This will run the maven goals up to install and then run a jenkins pipeline that copies the generated xml files to the cysec "stage" instance. A popular mistake is to forget to bump up the "version" attribute in the coach files. The platform only updates coaches if the version is higher than the currently loaded alternative.
+A push event to the dev branch of cysec_cruiser triggers a build on Jenkins. This will run the maven goals up to install and then run a Jenkins pipeline that copies the generated XML files to the CySeC "stage" instance. A popular mistake is to forget to bump up the "version" attribute in the coach files. The platform only updates coaches if the version is higher than the currently loaded alternative.
